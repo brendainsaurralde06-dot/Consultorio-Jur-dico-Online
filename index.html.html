@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="profile" href="https://www.consultoriojuridico.com.ar">
+  <title> Consultorio Jurídico | Consulta con un abogado de manera online  </title>
+  <meta name="description" content="Consultorio jurídico. Asesoramiento legal integral en civil, penal, laboral y de familia. Primera consulta orientativa. Turnos online y WhatsApp." />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827f2; /* gray-900 w/ alpha */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --primary:#22c55e; /* green-500 */
+      --accent:#38bdf8; /* sky-400 */
+      --danger:#ef4444; /* red-500 */
+      --ring:#ffffff22;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:20px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 10% -10%, #0b1226, #0f172a 40%), radial-gradient(1000px 700px at 120% 20%, #0b1226, #0f172a 40%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+    /* HEADER */
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:rgba(15,23,42,.6);border-bottom:1px solid #ffffff10;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px}
+    .brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#1ea94e);display:grid;place-items:center;color:#052e16;font-weight:900;box-shadow:var(--shadow)}
+    .brand .name{font-size:18px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:999px}
+    nav a:hover{background:#ffffff14}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #ffffff20;background:#ffffff08;color:var(--text);box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),#16a34a);border-color:#16a34a;color:#04120a}
+    .btn.ghost{background:transparent;border-color:#ffffff25}
+    .menu-toggle{display:none}
+
+    /* HERO */
+    .hero{padding:64px 0 24px}
+    .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .eyebrow{display:inline-block;padding:6px 10px;border:1px dashed #ffffff26;border-radius:999px;font-size:12px;color:var(--muted);margin-bottom:12px}
+    h1{font-size:40px;line-height:1.1;margin:0 0 14px}
+    .lead{color:#cbd5e1;max-width:60ch;margin-bottom:20px}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    .badge{font-size:12px;color:#0b1226;background:#e2e8f0;border-radius:999px;padding:6px 10px}
+    .card{background:var(--card);border:1px solid #ffffff1a;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card.padded{padding:20px}
+    .hero .card{overflow:hidden}
+    .hero-illus{aspect-ratio:4/3;background:radial-gradient(800px 500px at 40% -10%, #1a2b52, #0b1226 60%);display:grid;place-items:center}
+    .hero-illus svg{width:88%;max-width:520px}
+
+    /* SECTIONS */
+    section{padding:40px 0;border-top:1px solid #ffffff10}
+    h2{font-size:28px;margin:0 0 16px}
+    p.section-lead{color:#cbd5e1;margin-top:-6px;margin-bottom:20px}
+
+    /* SERVICES */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:18px}
+    .service h3{margin:0 0 8px;font-size:18px}
+    .service p{color:#cbd5e1}
+
+    /* DIFFERENTIALS */
+    .diff{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .diff ul{margin:0;padding-left:18px}
+    .diff li{margin-bottom:10px}
+
+    /* TEAM */
+    .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .member{display:flex;gap:14px;align-items:flex-start;padding:16px}
+    .avatar{width:56px;height:56px;border-radius:50%;background:#0b1226;border:1px solid #ffffff22}
+    .member h4{margin:0}
+    .member small{color:var(--muted)}
+
+    /* TESTIMONIALS */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    blockquote{margin:0}
+    .quote{font-style:italic;color:#e2e8f0}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    form{display:grid;gap:12px}
+    label{font-size:14px;color:#cbd5e1}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff22;background:#0b1226;color:var(--text);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+    .help{font-size:12px;color:var(--muted)}
+
+    /* FOOTER */
+    footer{padding:28px 0;color:#cbd5e1}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+    .copyright{border-top:1px solid #ffffff12;margin-top:16px;padding-top:16px;font-size:13px;color:#94a3b8}
+
+    /* RESPONSIVE */
+    @media (max-width:960px){
+      .hero .grid,.grid-3,.diff,.team,.testimonials,.contact,.footer-grid{grid-template-columns:1fr}
+      .hero{padding-top:40px}
+      nav ul{display:none}
+      .menu-toggle{display:inline-flex}
+    }
+  </style>
+  
+  <!-- Datos estructurados para SEO (LegalService) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Estudio Jurídico Ejemplo",
+    "image": "https://example.com/logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Montevideo 450",
+      "addressLocality": "Ciudad Autonom de Buenos Aires",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "areaServed": "Argentina",
+    "telephone": "+54 11 5976-2384",
+    "url": "https://tusitio.com",
+    "priceRange": "$$",
+    "openingHours": "Mo-Fr 09:00-18:00",
+    "sameAs": ["https://www.linkedin.com/company/tu-estudio"]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <div class="logo">§</div>
+        <span class="name">Consultorio Jurídico Online</span>
+      </a>
+      <nav aria-label="principal">
+        <button class="btn ghost menu-toggle" aria-controls="menu" aria-expanded="false">Menú</button>
+        <ul id="menu">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#honorarios">Honorarios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <a class="btn ghost" href="tel:+541159762384" aria-label="Llamar por teléfono">📞 Llamar</a>
+        <a class="btn primary" href="https://wa.me/541159762384" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="titulo">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">Asesoramiento legal</span>
+          <h1 id="titulo">Defendemos tus derechos con estrategia y cercanía</h1>
+          <p class="lead">Especialistas en <strong>civil, penal, laboral y familia</strong>. Atendemos en forma presencial y virtual. Primera consulta <em>orientativa</em> con diagnóstico de viabilidad.</p>
+          <div class="badges">
+            <span class="badge">Turnos online</span>
+            <span class="badge">Atención a empresas y particulares</span>
+            <span class="badge">Cobertura en toda Ciudad Autónoma de Buenos Aires</span>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="#contacto">Solicitar turno</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <div class="card hero-illus" aria-hidden="true">
+          <!-- Ilustración SVG temática legal -->
+          <svg viewBox="0 0 600 400" role="img" aria-label="Balanza de la justicia y un libro">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#16a34a"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="400" fill="#0b1226"/>
+            <circle cx="420" cy="120" r="80" fill="url(#g1)" opacity="0.18"/>
+            <g fill="none" stroke="#e5e7eb" stroke-width="3">
+              <path d="M300 70 v190"/>
+              <path d="M220 120 h160"/>
+              <path d="M180 120 c40 40 40 90 0 130 h80 c-40 -40 -40 -90 0 -130 z"/>
+              <path d="M420 120 c-40 40 -40 90 0 130 h-80 c40 -40 40 -90 0 -130 z"/>
+              <rect x="60" y="250" width="200" height="90" rx="8"/>
+              <line x1="70" y1="260" x2="250" y2="260"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" aria-labelledby="t-serv">
+      <h2 id="t-serv">Áreas de práctica</h2>
+      <p class="section-lead">Trabajamos con un enfoque preventivo y litigioso, priorizando soluciones eficientes.</p>
+      <div class="grid-3">
+        <article class="card service">
+          <h3>Derecho Civil</h3>
+          <p>Contratos, daños y perjuicios, sucesiones, desalojos, consumo. Auditoría contractual para pymes.</p>
+        </article>
+        <article class="card service">
+          <h3>Derecho Laboral</h3>
+          <p>Reclamos laborales, despidos, accidentes de trabajo (ART), acuerdos homologados y mediación.</p>
+        </article>
+        <article class="card service">
+          <h3>Derecho de Familia</h3>
+          <p>Alimentos, cuidado personal, régimen de comunicación, divorcios, adopciones y violencia familiar.</p>
+        </article>
+        <article class="card service">
+          <h3>Derecho Penal</h3>
+          <p>Defensas penales, denuncias, querellas, excarcelaciones, audiencias y estrategias probatorias.</p>
+        </article>
+        <article class="card service">
+          <h3>Empresas & Compliance</h3>
+          <p>Constitución societaria, contratos comerciales, compliance, protección de datos y propiedad intelectual.</p>
+        </article>
+        <article class="card service">
+          <h3>Soluciones Digitales</h3>
+          <p>Firma digital, expedientes electrónicos, oficios, monitoreo de causas y asesoría en ciberseguridad.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIFERENCIALES -->
+    <section id="honorarios" aria-labelledby="t-diff">
+      <h2 id="t-diff">¿Por qué elegirnos?</h2>
+      <div class="diff">
+        <div class="card padded">
+          <h3>Transparencia y previsibilidad</h3>
+          <p>Honorarios claros según <abbr title="Ley de Aranceles">ley arancelaria</abbr> y presupuesto por etapas. Informes periódicos del estado del expediente.</p>
+          <ul>
+            <li>Modalidades: fijo, por etapa o cuota litis (según normativa).</li>
+            <li>Convenios de honorarios por escrito y con detalle.</li>
+            <li>Facturación electrónica y medios de pago.</li>
+          </ul>
+        </div>
+        <div class="card padded">
+          <h3>Acompañamiento constante</h3>
+          <p>Atención personalizada. Canal de contacto directo vía WhatsApp y seguimiento en tiempo real.</p>
+          <ul>
+            <li>Recordatorios de audiencias y vencimientos.</li>
+            <li>Carpeta digital del cliente (documentación segura).</li>
+            <li>Reuniones online o presenciales.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" aria-labelledby="t-team">
+      <h2 id="t-team">Nuestro equipo</h2>
+      <div class="team">
+        <article class="card member">
+          <img class="avatar" src="https://picsum.photos/seed/abogada1/112" alt="Foto de la Dra. Ana Pérez"/>
+          <div>
+            <h4>Dr. Marcos Daniel Di Loreto</h4>
+            <small>MP 12.345 | Civil y Familia</small>
+            <p>Litigios complejos y mediaciones. Docente universitario.</p>
+          </div>
+        </article>
+        <article class="card member">
+          <img class="avatar" src="https://picsum.photos/seed/abogado2/112" alt="Foto del Dr. Luis Gómez"/>
+          <div>
+            <h4>Dr. Ramiro José Córdoba</h4>
+            <small>MP 23.456 | Laboral</small>
+            <p>Auditoría laboral y estrategias de negociación.</p>
+          </div>
+        </article>
+        <article class="card member">
+          <img class="avatar" src="https://picsum.photos/seed/abogada3/112" alt="Foto de la Dra. Sofía López"/>
+          <div>
+            <h4>Dra. Lucila Inés Córdoba</h4>
+            <small>MP 34.567 | Penal</small>
+            <p>Garantías penales, litigio oral y perspectiva de derechos humanos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="opiniones" aria-labelledby="t-test">
+      <h2 id="t-test">Opiniones de clientes</h2>
+      <div class="testimonials">
+        <figure class="card padded">
+          <blockquote class="quote">“Excelente asesoramiento, claridad y resultados. Me acompañaron en todo el proceso.”</blockquote>
+          <figcaption>— Mariana R.</figcaption>
+        </figure>
+        <figure class="card padded">
+          <blockquote class="quote">“Resolvieron mi conflicto laboral con una estrategia muy efectiva.”</blockquote>
+          <figcaption>— Diego C.</figcaption>
+        </figure>
+        <figure class="card padded">
+          <blockquote class="quote">“Trato humano y profesional. Súper recomendables.”</blockquote>
+          <figcaption>— Lucía P.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-labelledby="t-contact">
+      <h2 id="t-contact">Contacto y turnos</h2>
+      <div class="contact">
+        <form class="card padded" id="contactForm" novalidate>
+          <div>
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required />
+          </div>
+          <div>
+            <label for="tel">Teléfono</label>
+            <input id="tel" name="tel" type="tel" placeholder="+54 11 ..." />
+            <div class="help">Opcional, para coordinar por WhatsApp.</div>
+          </div>
+          <div>
+            <label for="area">Área</label>
+            <select id="area" name="area" required>
+              <option value="" disabled selected>Seleccionar...</option>
+              <option>Civil</option>
+              <option>Laboral</option>
+              <option>Familia</option>
+              <option>Penal</option>
+              <option>Empresas & Compliance</option>
+            </select>
+          </div>
+          <div>
+            <label for="mensaje">Consulta</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contanos brevemente tu caso" required></textarea>
+          </div>
+          <div>
+            <label><input type="checkbox" id="acepto" required> Acepto la <a href="#privacidad">política de privacidad</a>.</label>
+          </div>
+          <button class="btn primary" type="submit">Enviar consulta</button>
+          <p id="formStatus" class="help" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="card padded">
+          <h3>Datos de contacto</h3>
+          <p><strong>Tel.:</strong> +54 11 5976-2384<br>
+             <strong>Email:</strong> brendainsaurralde@gmail.com<br>
+             <strong>Dirección:</strong> Montevideo 450, CABA</p>
+          <p><a class="btn" href="https://wa.me/541159762384" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+          <div style="height:240px;border-radius:12px;overflow:hidden;border:1px solid #ffffff22">
+            <!-- Reemplaza src con tu iframe de Google Maps -->
+            <iframe title="Mapa de Estudio Jurídico" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/place/Montevideo+450,+C1019+Cdad.+Aut%C3%B3noma+de+Buenos+Aires/@-34.603655,-58.3908284,18z/data=!3m1!4b1!4m6!3m5!1s0x95bccac1462c800b:0xe23698de5f1b2646!8m2!3d-34.6036572!4d-58.3895409!16s%2Fg%2F11nnkskcry?entry=ttu&g_ep=EgoyMDI1MDgxOS4wIKXMDSoASAFQAw%3D%3D"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="privacidad">
+    <div class="container footer-grid">
+      <div>
+        <h4>Consultorio Jurídico Online</h4>
+        <p>Abogacía preventiva y litigiosa. Atención en todo el país.</p>
+      </div>
+      <div>
+        <h4>Horarios</h4>
+        <p>Lunes a Viernes 9 a 18 h</p>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <p><a href="#">LinkedIn</a><br><a href="#">Instagram</a></p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p><a href="#">Términos y condiciones</a><br><a href="#">Política de privacidad</a></p>
+      </div>
+    </div>
+    <div class="container copyright">
+      <small>© <span id="year"></span> Consultorio Juridico Online. Todos los derechos reservados. La información en este sitio es de carácter general y no constituye asesoramiento legal.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil simple
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle?.addEventListener('click', ()=>{
+      const open = getComputedStyle(menu).display !== 'none';
+      menu.style.display = open ? 'none' : 'flex';
+      menu.style.flexDirection = 'column';
+      menu.style.gap = '10px';
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Validación básica del formulario (sin backend)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        statusEl.textContent = 'Por favor, completá los campos obligatorios.';
+        statusEl.style.color = getComputedStyle(document.documentElement).getPropertyValue('--danger');
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Enviar a tu backend/API:', data);
+      statusEl.textContent = '¡Gracias! Te vamos a contactar a la brevedad.';
+      statusEl.style.color = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
